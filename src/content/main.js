@@ -12,6 +12,7 @@
       refreshTimer = null;
       if (!settings.enabled) return;
       const tagged = GCS.dom.tagSemanticRoles();
+      GCS.theme.syncScheme(settings);
       GCS.markdown.enhanceAll();
       GCS.unreadThread.refresh(tagged);
     }, 220);

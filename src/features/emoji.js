@@ -326,6 +326,9 @@
       button:hover {
         background: rgba(18, 100, 163, 0.15);
       }
+      .bar.dark button:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
       .sep {
         width: 1px;
         height: 16px;
@@ -457,8 +460,12 @@
   function renderQuickActionBar(msgEl) {
     ensureQuickActionUI();
     const isDark =
-      currentSettings &&
-      (currentSettings.theme === 'dark' || currentSettings.theme === 'midnight');
+      GCS.theme && typeof GCS.theme.isDarkScheme === 'function'
+        ? GCS.theme.isDarkScheme(currentSettings)
+        : Boolean(
+            currentSettings &&
+              (currentSettings.theme === 'dark' || currentSettings.theme === 'midnight')
+          );
     actionBarEl.className = isDark ? 'bar dark' : 'bar';
     actionBarEl.textContent = '';
 

@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 require('../src/shared/defaults.js');
 const settings = require('../src/core/settings.js');
 const dom = require('../src/core/dom.js');
+const theme = require('../src/features/theme.js');
 const markdown = require('../src/features/markdown.js');
 const emoji = require('../src/features/emoji.js');
 
@@ -84,4 +85,15 @@ test('searchEmojis matches shortcodes, aliases, Japanese keywords, and boosts us
   // Among similar partial matches, usage boost elevates frequently used emoji
   const boosted = emoji.searchEmojis('_heart', { purple_heart: 10 });
   assert.equal(boosted[0].code, 'purple_heart');
+});
+
+test('theme color darkness and scheme detection handle light, dark, and transparent backgrounds', () => {
+  assert.equal(theme.isColorDark('rgb(26, 29, 33)'), true);
+  assert.equal(theme.isColorDark('rgb(19, 19, 20)'), true);
+  assert.equal(theme.isColorDark('rgb(255, 255, 255)'), false);
+  assert.equal(theme.isColorDark('rgb(248, 249, 250)'), false);
+  assert.equal(theme.isColorDark('rgba(0, 0, 0, 0)'), null);
+  assert.equal(theme.detectColorScheme({ theme: 'dark' }), 'dark');
+  assert.equal(theme.detectColorScheme({ theme: 'midnight' }), 'dark');
+  assert.equal(theme.detectColorScheme({ theme: 'aubergine' }), 'light');
 });

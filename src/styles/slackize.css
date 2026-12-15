@@ -23,7 +23,7 @@ html[data-gcs-enabled="true"] {
 
   --gcs-surface: #ffffff;
   --gcs-surface-alt: #f8f8f8;
-  --gcs-surface-hover: #f6f6f6;
+  --gcs-surface-hover: rgba(0, 0, 0, 0.045);
   --gcs-fg: #1d1c1d;
   --gcs-fg-muted: #616061;
   --gcs-border: #dddddd;
@@ -40,6 +40,26 @@ html[data-gcs-enabled="true"] {
   --gcs-quote-border: #b8b8b8;
 }
 
+/* Auto-adapt surface/hover/code tokens when Google Chat itself is in Dark Mode */
+html[data-gcs-enabled="true"][data-gcs-scheme="dark"] {
+  --gcs-surface: #1a1d21;
+  --gcs-surface-alt: #222529;
+  --gcs-surface-hover: rgba(255, 255, 255, 0.065);
+  --gcs-fg: #e3e3e3;
+  --gcs-fg-muted: #9aa0a6;
+  --gcs-border: rgba(255, 255, 255, 0.14);
+  --gcs-accent: #79c0ff;
+
+  --gcs-code-bg: #222529;
+  --gcs-code-border: #383b40;
+  --gcs-code-fg: #e6edf3;
+  --gcs-tok-keyword: #ff7b72;
+  --gcs-tok-string: #a5d6ff;
+  --gcs-tok-comment: #8b949e;
+  --gcs-tok-number: #79c0ff;
+  --gcs-quote-border: #5f6368;
+}
+
 /* Slack Dark */
 html[data-gcs-enabled="true"][data-gcs-theme="dark"] {
   --gcs-header-bg: #121016;
@@ -53,7 +73,7 @@ html[data-gcs-enabled="true"][data-gcs-theme="dark"] {
 
   --gcs-surface: #1a1d21;
   --gcs-surface-alt: #222529;
-  --gcs-surface-hover: #222529;
+  --gcs-surface-hover: rgba(255, 255, 255, 0.06);
   --gcs-fg: #d1d2d3;
   --gcs-fg-muted: #9a9b9e;
   --gcs-border: #35373b;
@@ -83,7 +103,7 @@ html[data-gcs-enabled="true"][data-gcs-theme="midnight"] {
 
   --gcs-surface: #111827;
   --gcs-surface-alt: #1e293b;
-  --gcs-surface-hover: #1e293b;
+  --gcs-surface-hover: rgba(56, 189, 248, 0.09);
   --gcs-fg: #e2e8f0;
   --gcs-fg-muted: #94a3b8;
   --gcs-border: #263348;
@@ -110,6 +130,12 @@ html[data-gcs-enabled="true"][data-gcs-theme="minimal"] {
   --gcs-sidebar-hover: rgba(0, 0, 0, 0.05);
   --gcs-sidebar-active: rgba(18, 100, 163, 0.14);
   --gcs-sidebar-border: rgba(0, 0, 0, 0.08);
+}
+
+html[data-gcs-enabled="true"][data-gcs-theme="minimal"][data-gcs-scheme="dark"] {
+  --gcs-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --gcs-sidebar-active: rgba(56, 189, 248, 0.22);
+  --gcs-sidebar-border: rgba(255, 255, 255, 0.12);
 }
 
 /* Global typography & scrollbars */
@@ -204,12 +230,15 @@ html[data-gcs-enabled="true"][data-gcs-theme="midnight"] [data-gcs-role="compose
 }
 
 /* Compact Slack-like message spacing & row hover */
+html[data-gcs-enabled="true"] [data-gcs-role="message"] {
+  border-radius: 6px;
+  transition: background-color 0.1s ease;
+}
+
 html[data-gcs-enabled="true"][data-gcs-compact="true"] [data-gcs-role="message"] {
   padding-top: 3px !important;
   padding-bottom: 3px !important;
   line-height: 1.46 !important;
-  border-radius: 6px;
-  transition: background-color 0.1s ease;
 }
 
 html[data-gcs-enabled="true"] [data-gcs-role="message"]:hover {
@@ -284,6 +313,13 @@ html[data-gcs-theme="minimal"] .gcs-quick-jump-chip {
   background: rgba(0, 0, 0, 0.04);
   color: #1d1c1d;
   border-color: rgba(0, 0, 0, 0.14);
+}
+
+html[data-gcs-theme="minimal"][data-gcs-scheme="dark"] .gcs-unread-chip,
+html[data-gcs-theme="minimal"][data-gcs-scheme="dark"] .gcs-quick-jump-chip {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e3e3e3;
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .gcs-unread-chip:hover,
