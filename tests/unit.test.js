@@ -7,7 +7,6 @@ const settings = require('../src/core/settings.js');
 const dom = require('../src/core/dom.js');
 const theme = require('../src/features/theme.js');
 const markdown = require('../src/features/markdown.js');
-const emoji = require('../src/features/emoji.js');
 
 test('mergeSettings preserves defaults and clamps invalid values', () => {
   const merged = settings.mergeSettings({
@@ -15,14 +14,12 @@ test('mergeSettings preserves defaults and clamps invalid values', () => {
     sendBehavior: 'enter',
     threadWidth: 9999,
     compactMode: false,
-    quickReactions: ['🔥', '  ', '🚀'],
   });
 
   assert.equal(merged.theme, 'aubergine');
   assert.equal(merged.sendBehavior, 'enter');
   assert.equal(merged.threadWidth, 760);
   assert.equal(merged.compactMode, false);
-  assert.deepEqual(merged.quickReactions, ['🔥', '🚀']);
 });
 
 test('mergeSettings clamps low threadWidth to minimum 300', () => {
@@ -69,22 +66,6 @@ test('tokenizeCode preserves exact source text and classifies tokens safely', ()
   assert.equal(types.get('42'), 'number');
   assert.equal(types.get('// <script>alert("xss")</script>'), 'comment');
   assert.equal(types.get('"ok"'), 'string');
-});
-
-test('searchEmojis matches shortcodes, aliases, Japanese keywords, and boosts usage', () => {
-  const byAlias = emoji.searchEmojis('lgtm', {});
-  assert.equal(byAlias[0].emoji, '👍');
-
-  const byJp = emoji.searchEmojis('ありがとう', {});
-  assert.equal(byJp[0].code, 'pray');
-
-  // Exact shortcode match stays first even when another emoji is used often
-  const exactFirst = emoji.searchEmojis('heart', { blue_heart: 20 });
-  assert.equal(exactFirst[0].code, 'heart');
-
-  // Among similar partial matches, usage boost elevates frequently used emoji
-  const boosted = emoji.searchEmojis('_heart', { purple_heart: 10 });
-  assert.equal(boosted[0].code, 'purple_heart');
 });
 
 test('theme color darkness and scheme detection handle light, dark, and transparent backgrounds', () => {

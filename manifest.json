@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Google Chat Slack-ized",
   "version": "1.0.0",
-  "description": "Google Chat を Slack 風の見た目・ショートカット・送信挙動・書式・絵文字補完・未読/スレッドUXにアップデートする拡張機能",
+  "description": "Google Chat を Slack 風の見た目・ショートカット・送信挙動・書式・未読/スレッドUXにアップデートする拡張機能",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -38,7 +38,6 @@
         "src/features/theme.js",
         "src/features/send-behavior.js",
         "src/features/markdown.js",
-        "src/features/emoji.js",
         "src/features/unread-thread.js",
         "src/features/shortcuts.js",
         "src/content/main.js"

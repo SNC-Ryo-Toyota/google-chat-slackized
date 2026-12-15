@@ -39,7 +39,6 @@
     GCS.theme.apply(settings);
     GCS.sendBehavior.update(settings);
     GCS.markdown.update(settings);
-    GCS.emoji.update(settings);
     GCS.unreadThread.update(settings);
     GCS.shortcuts.update(settings);
     if (settings.enabled && document.body) {
@@ -50,7 +49,6 @@
   function bootFeatures() {
     GCS.sendBehavior.init(settings);
     GCS.markdown.init(settings);
-    GCS.emoji.init(settings);
     GCS.unreadThread.init(settings);
     GCS.shortcuts.init(settings);
     startObserver();

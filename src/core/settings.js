@@ -21,14 +21,6 @@
         if (Number.isFinite(n)) {
           merged.threadWidth = Math.min(760, Math.max(300, Math.round(n)));
         }
-      } else if (key === 'quickReactions') {
-        if (Array.isArray(src[key])) {
-          const cleaned = src[key]
-            .map((v) => String(v).trim())
-            .filter((v) => v.length > 0)
-            .slice(0, 8);
-          if (cleaned.length > 0) merged.quickReactions = cleaned;
-        }
       } else if (typeof base[key] === 'boolean') {
         merged[key] = Boolean(src[key]);
       } else {
@@ -99,51 +91,11 @@
     return () => chrome.storage.onChanged.removeListener(listener);
   }
 
-  function loadEmojiUsage() {
-    return new Promise((resolve) => {
-      if (
-        typeof chrome === 'undefined' ||
-        !chrome.storage ||
-        !chrome.storage.local
-      ) {
-        resolve({});
-        return;
-      }
-      try {
-        chrome.storage.local.get(['gcsEmojiUsage'], (res) => {
-          resolve((res && res.gcsEmojiUsage) || {});
-        });
-      } catch {
-        resolve({});
-      }
-    });
-  }
-
-  function bumpEmojiUsage(code) {
-    if (
-      typeof chrome === 'undefined' ||
-      !chrome.storage ||
-      !chrome.storage.local
-    ) {
-      return;
-    }
-    loadEmojiUsage().then((usage) => {
-      const next = { ...usage, [code]: (usage[code] || 0) + 1 };
-      try {
-        chrome.storage.local.set({ gcsEmojiUsage: next });
-      } catch {
-        // ignore quota errors
-      }
-    });
-  }
-
   GCS.settings = {
     mergeSettings,
     loadSettings,
     saveSettings,
     onSettingsChanged,
-    loadEmojiUsage,
-    bumpEmojiUsage,
   };
 
   if (typeof module !== 'undefined' && module.exports) {

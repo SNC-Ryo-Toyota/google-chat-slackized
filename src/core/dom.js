@@ -9,7 +9,6 @@
   const THREAD_LABEL_RE = /(thread|スレッド|replies|返信)/i;
   const CLOSE_LABEL_RE = /(close|閉じる)/i;
   const SIDEBAR_TOGGLE_RE = /(main\s+menu|navigation|メイン\s*メニュー|ナビゲーション)/i;
-  const REACTION_LABEL_RE = /(add\s+reaction|react|リアクションを追加|リアクション)/i;
 
   function isIMEComposing(event) {
     if (!event) return false;
@@ -94,7 +93,7 @@
       '[role="listbox"], [role="menu"], [aria-expanded="true"][aria-haspopup="listbox"]'
     );
     for (const popup of popups) {
-      if (popup.closest('#gcs-emoji-host, #gcs-switcher-host')) continue;
+      if (popup.closest('#gcs-switcher-host')) continue;
       if (popup.getAttribute('role') === 'listbox' && isVisible(popup)) {
         const options = popup.querySelectorAll('[role="option"]');
         if (options.length > 0) return true;
@@ -335,7 +334,7 @@
     const blocks = scope.querySelectorAll('pre, [role="code"]');
     return Array.from(blocks).filter((el) => {
       if (!isVisible(el)) return false;
-      if (el.closest('#gcs-switcher-host, #gcs-help-host, #gcs-emoji-host')) return false;
+      if (el.closest('#gcs-switcher-host, #gcs-help-host')) return false;
       const text = (el.textContent || '').trim();
       return text.length >= 2;
     });
@@ -365,15 +364,6 @@
     const buttons = msgEl.querySelectorAll('button, [role="button"]');
     for (const btn of buttons) {
       if (EDIT_LABEL_RE.test(getAriaText(btn))) return btn;
-    }
-    return null;
-  }
-
-  function findReactionButtonInMessage(msgEl) {
-    if (!msgEl) return null;
-    const buttons = msgEl.querySelectorAll('button, [role="button"]');
-    for (const btn of buttons) {
-      if (REACTION_LABEL_RE.test(getAriaText(btn))) return btn;
     }
     return null;
   }
@@ -493,7 +483,6 @@
     findSidebarToggleButton,
     findCloseButton,
     findEditButtonInMessage,
-    findReactionButtonInMessage,
     tagSemanticRoles,
     fuzzyScore,
     getDiagnostics,

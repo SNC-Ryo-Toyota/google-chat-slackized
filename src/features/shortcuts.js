@@ -548,7 +548,6 @@
       !e.shiftKey &&
       GCS.dom.isChatComposer(e.target)
     ) {
-      if (GCS.emoji && GCS.emoji.isOpen()) return;
       const composer =
         e.target.getAttribute && e.target.getAttribute('contenteditable') === 'true'
           ? e.target
@@ -562,7 +561,7 @@
       return;
     }
 
-    // Escape -> close modals, emoji picker, or thread pane
+    // Escape -> close modals or thread pane
     if (e.key === 'Escape') {
       if (isSwitcherOpen()) {
         e.preventDefault();
@@ -572,11 +571,6 @@
       if (isHelpOpen()) {
         e.preventDefault();
         closeHelp();
-        return;
-      }
-      if (GCS.emoji && GCS.emoji.isOpen()) {
-        e.preventDefault();
-        GCS.emoji.close();
         return;
       }
       const thread = GCS.dom.findThreadPane();

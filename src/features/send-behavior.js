@@ -70,10 +70,7 @@
     const target = e.target;
     if (!GCS.dom.isChatComposer(target)) return;
 
-    // Do not hijack Enter when emoji autocomplete or native mention listbox is active
-    if (GCS.emoji && typeof GCS.emoji.isOpen === 'function' && GCS.emoji.isOpen()) {
-      return;
-    }
+    // Do not hijack Enter when native mention/autocomplete listbox is active
     if (GCS.dom.hasOpenAutocompletePopup()) {
       return;
     }

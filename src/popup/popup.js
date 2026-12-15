@@ -7,7 +7,6 @@
   const themeGridEl = document.getElementById('theme-grid');
   const threadWidthEl = document.getElementById('thread-width');
   const threadWidthValEl = document.getElementById('thread-width-val');
-  const quickReactionsEl = document.getElementById('quick-reactions');
   const saveStatusEl = document.getElementById('save-status');
   const diagPanelEl = document.getElementById('diag-panel');
 
@@ -81,9 +80,6 @@
 
     threadWidthEl.value = String(state.threadWidth);
     threadWidthValEl.textContent = `${state.threadWidth}px`;
-    if (document.activeElement !== quickReactionsEl) {
-      quickReactionsEl.value = (state.quickReactions || []).join(' ');
-    }
   }
 
   function sendToActiveChatTab(message) {
@@ -132,21 +128,6 @@
     const val = Number(threadWidthEl.value);
     threadWidthValEl.textContent = `${val}px`;
     persist({ threadWidth: val });
-  });
-
-  let reactionTimer = null;
-  quickReactionsEl.addEventListener('input', () => {
-    if (reactionTimer) clearTimeout(reactionTimer);
-    reactionTimer = setTimeout(() => {
-      const list = quickReactionsEl.value
-        .split(/[\s,、]+/)
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .slice(0, 6);
-      if (list.length > 0) {
-        persist({ quickReactions: list });
-      }
-    }, 300);
   });
 
   document.getElementById('btn-switcher').addEventListener('click', async () => {

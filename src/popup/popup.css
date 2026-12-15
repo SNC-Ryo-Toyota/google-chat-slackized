@@ -299,19 +299,6 @@ body {
   accent-color: #4a154b;
 }
 
-.text-input {
-  width: 100%;
-  padding: 6px 8px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 14px;
-}
-
-.text-input:focus {
-  outline: none;
-  border-color: #4a154b;
-}
-
 .footer {
   display: flex;
   align-items: center;

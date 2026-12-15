@@ -247,7 +247,7 @@ html[data-gcs-enabled="true"] [data-gcs-role="message"]:hover {
 
 /* Composer subtle Slack-style send hint */
 html[data-gcs-enabled="true"][data-gcs-send="cmd_enter"] [data-gcs-role="composer"]:empty::after {
-  content: "  (⌘/Ctrl+↵ で送信 · ↵ で改行 · : で絵文字)";
+  content: "  (⌘/Ctrl+↵ で送信 · ↵ で改行)";
   color: var(--gcs-fg-muted);
   opacity: 0.55;
   font-size: 11.5px;
