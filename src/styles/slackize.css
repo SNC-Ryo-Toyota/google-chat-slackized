@@ -1,0 +1,412 @@
+/* ==========================================================================
+   Google Chat Slack-ized — Themes & Slack-style Layout
+   Scoped cleanly under html[data-gcs-enabled="true"] so turning off the
+   extension restores Google Chat's original appearance completely.
+   ========================================================================== */
+
+html[data-gcs-enabled="true"] {
+  --gcs-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Roboto, sans-serif;
+  --gcs-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  --gcs-thread-width: 440px;
+
+  /* Default: Aubergine */
+  --gcs-header-bg: #350d36;
+  --gcs-header-fg: #ffffff;
+  --gcs-sidebar-bg: #3f0e40;
+  --gcs-sidebar-fg: rgba(255, 255, 255, 0.78);
+  --gcs-sidebar-fg-strong: #ffffff;
+  --gcs-sidebar-hover: rgba(255, 255, 255, 0.1);
+  --gcs-sidebar-active: #1164a3;
+  --gcs-sidebar-border: rgba(255, 255, 255, 0.12);
+
+  --gcs-surface: #ffffff;
+  --gcs-surface-alt: #f8f8f8;
+  --gcs-surface-hover: #f6f6f6;
+  --gcs-fg: #1d1c1d;
+  --gcs-fg-muted: #616061;
+  --gcs-border: #dddddd;
+  --gcs-accent: #1264a3;
+  --gcs-unread-dot: #e01e5a;
+
+  --gcs-code-bg: #f6f8fa;
+  --gcs-code-border: #d0d7de;
+  --gcs-code-fg: #24292f;
+  --gcs-tok-keyword: #cf222e;
+  --gcs-tok-string: #0a3069;
+  --gcs-tok-comment: #6e7781;
+  --gcs-tok-number: #0550ae;
+  --gcs-quote-border: #b8b8b8;
+}
+
+/* Slack Dark */
+html[data-gcs-enabled="true"][data-gcs-theme="dark"] {
+  --gcs-header-bg: #121016;
+  --gcs-header-fg: #e8e8ea;
+  --gcs-sidebar-bg: #19171d;
+  --gcs-sidebar-fg: #b8b6bc;
+  --gcs-sidebar-fg-strong: #ffffff;
+  --gcs-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --gcs-sidebar-active: #1164a3;
+  --gcs-sidebar-border: rgba(255, 255, 255, 0.09);
+
+  --gcs-surface: #1a1d21;
+  --gcs-surface-alt: #222529;
+  --gcs-surface-hover: #222529;
+  --gcs-fg: #d1d2d3;
+  --gcs-fg-muted: #9a9b9e;
+  --gcs-border: #35373b;
+  --gcs-accent: #1d9bd1;
+  --gcs-unread-dot: #e01e5a;
+
+  --gcs-code-bg: #222529;
+  --gcs-code-border: #383b40;
+  --gcs-code-fg: #e6edf3;
+  --gcs-tok-keyword: #ff7b72;
+  --gcs-tok-string: #a5d6ff;
+  --gcs-tok-comment: #8b949e;
+  --gcs-tok-number: #79c0ff;
+  --gcs-quote-border: #565856;
+}
+
+/* Slack Midnight */
+html[data-gcs-enabled="true"][data-gcs-theme="midnight"] {
+  --gcs-header-bg: #0b1120;
+  --gcs-header-fg: #e2e8f0;
+  --gcs-sidebar-bg: #0f172a;
+  --gcs-sidebar-fg: #94a3b8;
+  --gcs-sidebar-fg-strong: #f8fafc;
+  --gcs-sidebar-hover: rgba(56, 189, 248, 0.12);
+  --gcs-sidebar-active: #0284c7;
+  --gcs-sidebar-border: rgba(148, 163, 184, 0.15);
+
+  --gcs-surface: #111827;
+  --gcs-surface-alt: #1e293b;
+  --gcs-surface-hover: #1e293b;
+  --gcs-fg: #e2e8f0;
+  --gcs-fg-muted: #94a3b8;
+  --gcs-border: #263348;
+  --gcs-accent: #38bdf8;
+  --gcs-unread-dot: #fb7185;
+
+  --gcs-code-bg: #0b1220;
+  --gcs-code-border: #273549;
+  --gcs-code-fg: #e2e8f0;
+  --gcs-tok-keyword: #f472b6;
+  --gcs-tok-string: #7dd3fc;
+  --gcs-tok-comment: #64748b;
+  --gcs-tok-number: #fbbf24;
+  --gcs-quote-border: #38bdf8;
+}
+
+/* Minimal: Keep Google Chat colors while tightening typography, code & density */
+html[data-gcs-enabled="true"][data-gcs-theme="minimal"] {
+  --gcs-header-bg: transparent;
+  --gcs-header-fg: inherit;
+  --gcs-sidebar-bg: transparent;
+  --gcs-sidebar-fg: inherit;
+  --gcs-sidebar-fg-strong: inherit;
+  --gcs-sidebar-hover: rgba(0, 0, 0, 0.05);
+  --gcs-sidebar-active: rgba(18, 100, 163, 0.14);
+  --gcs-sidebar-border: rgba(0, 0, 0, 0.08);
+}
+
+/* Global typography & scrollbars */
+html[data-gcs-enabled="true"] body {
+  font-family: var(--gcs-font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-gcs-enabled="true"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html[data-gcs-enabled="true"] ::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.35);
+  border-radius: 999px;
+}
+html[data-gcs-enabled="true"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.55);
+}
+
+/* Header */
+html[data-gcs-enabled="true"]:not([data-gcs-theme="minimal"]) [data-gcs-role="header"] {
+  background-color: var(--gcs-header-bg) !important;
+  color: var(--gcs-header-fg) !important;
+  border-bottom: 1px solid var(--gcs-sidebar-border) !important;
+}
+html[data-gcs-enabled="true"]:not([data-gcs-theme="minimal"]) [data-gcs-role="header"] svg {
+  fill: currentColor;
+}
+
+/* Sidebar */
+html[data-gcs-enabled="true"]:not([data-gcs-theme="minimal"]) [data-gcs-role="sidebar"] {
+  background-color: var(--gcs-sidebar-bg) !important;
+  color: var(--gcs-sidebar-fg) !important;
+  border-right: 1px solid var(--gcs-sidebar-border) !important;
+}
+
+html[data-gcs-enabled="true"]:not([data-gcs-theme="minimal"])
+  [data-gcs-role="sidebar"]
+  [data-gcs-role="nav-item"] {
+  color: var(--gcs-sidebar-fg) !important;
+  border-radius: 6px !important;
+  margin: 1px 6px !important;
+  transition: background-color 0.12s ease;
+}
+
+html[data-gcs-enabled="true"]:not([data-gcs-theme="minimal"])
+  [data-gcs-role="sidebar"]
+  [data-gcs-role="nav-item"] * {
+  color: inherit !important;
+}
+
+html[data-gcs-enabled="true"]:not([data-gcs-theme="minimal"])
+  [data-gcs-role="sidebar"]
+  [data-gcs-role="nav-item"]:hover {
+  background-color: var(--gcs-sidebar-hover) !important;
+}
+
+html[data-gcs-enabled="true"]:not([data-gcs-theme="minimal"])
+  [data-gcs-role="sidebar"]
+  [data-gcs-role="nav-item"][data-gcs-active="true"] {
+  background-color: var(--gcs-sidebar-active) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Dark / Midnight main & thread surface theming */
+html[data-gcs-enabled="true"][data-gcs-theme="dark"] [data-gcs-role="main"],
+html[data-gcs-enabled="true"][data-gcs-theme="midnight"] [data-gcs-role="main"],
+html[data-gcs-enabled="true"][data-gcs-theme="dark"] [data-gcs-role="thread"],
+html[data-gcs-enabled="true"][data-gcs-theme="midnight"] [data-gcs-role="thread"] {
+  background-color: var(--gcs-surface) !important;
+  color: var(--gcs-fg) !important;
+}
+
+html[data-gcs-enabled="true"][data-gcs-theme="dark"] [data-gcs-role="main"] a,
+html[data-gcs-enabled="true"][data-gcs-theme="midnight"] [data-gcs-role="main"] a {
+  color: var(--gcs-accent) !important;
+}
+
+html[data-gcs-enabled="true"][data-gcs-theme="dark"] [data-gcs-role="composer-wrap"],
+html[data-gcs-enabled="true"][data-gcs-theme="midnight"] [data-gcs-role="composer-wrap"] {
+  background-color: var(--gcs-surface-alt) !important;
+  border: 1px solid var(--gcs-border) !important;
+  border-radius: 8px !important;
+}
+
+html[data-gcs-enabled="true"][data-gcs-theme="dark"] [data-gcs-role="composer"],
+html[data-gcs-enabled="true"][data-gcs-theme="midnight"] [data-gcs-role="composer"] {
+  color: var(--gcs-fg) !important;
+  caret-color: var(--gcs-accent) !important;
+}
+
+/* Compact Slack-like message spacing & row hover */
+html[data-gcs-enabled="true"][data-gcs-compact="true"] [data-gcs-role="message"] {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+  line-height: 1.46 !important;
+  border-radius: 6px;
+  transition: background-color 0.1s ease;
+}
+
+html[data-gcs-enabled="true"] [data-gcs-role="message"]:hover {
+  background-color: var(--gcs-surface-hover) !important;
+}
+
+/* Composer subtle Slack-style send hint */
+html[data-gcs-enabled="true"][data-gcs-send="cmd_enter"] [data-gcs-role="composer"]:empty::after {
+  content: "  (⌘/Ctrl+↵ で送信 · ↵ で改行 · : で絵文字)";
+  color: var(--gcs-fg-muted);
+  opacity: 0.55;
+  font-size: 11.5px;
+  pointer-events: none;
+}
+
+/* Unread highlight & filter */
+html[data-gcs-enabled="true"][data-gcs-unread="true"]
+  [data-gcs-role="nav-item"][data-gcs-unread="true"] {
+  position: relative;
+  font-weight: 700 !important;
+  color: var(--gcs-sidebar-fg-strong) !important;
+}
+
+html[data-gcs-enabled="true"][data-gcs-unread="true"]
+  [data-gcs-role="nav-item"][data-gcs-unread="true"]::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gcs-unread-dot);
+  box-shadow: 0 0 0 2px rgba(224, 30, 90, 0.22);
+}
+
+html[data-gcs-enabled="true"] [data-gcs-hidden-by-filter="true"] {
+  display: none !important;
+}
+
+/* Sidebar unread filter bar */
+.gcs-unread-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px 6px;
+  border-bottom: 1px solid var(--gcs-sidebar-border);
+  margin-bottom: 4px;
+}
+
+.gcs-unread-chip,
+.gcs-quick-jump-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--gcs-sidebar-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gcs-sidebar-fg-strong);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+html[data-gcs-theme="minimal"] .gcs-unread-chip,
+html[data-gcs-theme="minimal"] .gcs-quick-jump-chip {
+  background: rgba(0, 0, 0, 0.04);
+  color: #1d1c1d;
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.gcs-unread-chip:hover,
+.gcs-quick-jump-chip:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.gcs-unread-chip[data-active="true"] {
+  background: var(--gcs-unread-dot);
+  border-color: var(--gcs-unread-dot);
+  color: #ffffff;
+}
+
+.gcs-unread-chip-count {
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 10.5px;
+}
+
+/* Thread panel width & drag resizer */
+html[data-gcs-enabled="true"] [data-gcs-role="thread"] {
+  width: var(--gcs-thread-width) !important;
+  min-width: 300px !important;
+  max-width: 760px !important;
+  flex-basis: var(--gcs-thread-width) !important;
+  border-left: 1px solid var(--gcs-border) !important;
+}
+
+.gcs-thread-resizer {
+  position: absolute;
+  left: -3px;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: col-resize;
+  z-index: 50;
+  transition: background-color 0.12s ease;
+}
+
+.gcs-thread-resizer:hover,
+html.gcs-resizing .gcs-thread-resizer {
+  background-color: var(--gcs-accent);
+  opacity: 0.65;
+}
+
+html.gcs-resizing {
+  user-select: none !important;
+  cursor: col-resize !important;
+}
+
+/* Code blocks, syntax highlighting, copy button & Slack-style quotes */
+html[data-gcs-enabled="true"][data-gcs-markdown="true"] pre,
+html[data-gcs-enabled="true"][data-gcs-markdown="true"] [role="code"] {
+  position: relative !important;
+  background-color: var(--gcs-code-bg) !important;
+  color: var(--gcs-code-fg) !important;
+  border: 1px solid var(--gcs-code-border) !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  font-family: var(--gcs-font-mono) !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  overflow-x: auto !important;
+}
+
+html[data-gcs-enabled="true"][data-gcs-markdown="true"] code:not(pre code) {
+  font-family: var(--gcs-font-mono) !important;
+  font-size: 0.9em !important;
+  background: rgba(128, 128, 128, 0.14) !important;
+  color: #e01e5a !important;
+  padding: 1px 5px !important;
+  border-radius: 4px !important;
+}
+
+.gcs-tok-keyword {
+  color: var(--gcs-tok-keyword);
+  font-weight: 600;
+}
+.gcs-tok-string {
+  color: var(--gcs-tok-string);
+}
+.gcs-tok-comment {
+  color: var(--gcs-tok-comment);
+  font-style: italic;
+}
+.gcs-tok-number {
+  color: var(--gcs-tok-number);
+}
+
+.gcs-code-copy-btn {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  border: 1px solid var(--gcs-code-border);
+  background: var(--gcs-surface);
+  color: var(--gcs-fg);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-family: var(--gcs-font-sans);
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background-color 0.12s ease;
+}
+
+pre:hover .gcs-code-copy-btn,
+[role="code"]:hover .gcs-code-copy-btn,
+.gcs-code-copy-btn[data-copied="true"] {
+  opacity: 1;
+}
+
+.gcs-code-copy-btn[data-copied="true"] {
+  background: #2eb67d;
+  border-color: #2eb67d;
+  color: #ffffff;
+}
+
+html[data-gcs-enabled="true"][data-gcs-markdown="true"] [data-gcs-quote="true"] {
+  border-left: 4px solid var(--gcs-quote-border) !important;
+  padding-left: 10px !important;
+  margin: 2px 0 !important;
+  color: var(--gcs-fg-muted) !important;
+}
